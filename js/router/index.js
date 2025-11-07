@@ -1,7 +1,7 @@
 /**
  * Hash-router der arbejder med HTML-strenge
- * @param {*} routes 
- * @param {*} sel 
+ * @param {*} routes
+ * @param {*} sel
  */
 export async function router(routes, sel = '#container') {
   // Find container-elementet hvor sidens indhold skal vises
@@ -14,16 +14,16 @@ export async function router(routes, sel = '#container') {
 
     // Slå view op i routes. Brug "*" som fallback. Ellers tom streng.
     const v = routes[key] ?? routes['*'] ?? '';
-    // Hvis v er en funktion, kald den og brug retur-HTML. Ellers brug værdien direkte.    
-    const output = (typeof v === 'function') ? await v() : v;
+    // Hvis v er en funktion, kald den og brug retur-HTML. Ellers brug værdien direkte.
+    const output = typeof v === 'function' ? await v() : v;
 
     // Ryd altid containeren først
     el.innerHTML = '';
 
     if (output instanceof Node) {
-      el.append(output);      // DOM-node → indsæt direkte
+      el.append(output); // DOM-node → indsæt direkte
     } else {
-      el.innerHTML = String(output);   // HTML-streng → render som HTML
+      el.innerHTML = String(output); // HTML-streng → render som HTML
     }
   };
 
